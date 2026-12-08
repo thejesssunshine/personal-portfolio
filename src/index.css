@@ -160,8 +160,8 @@
   .dash-heading,.dash-actions { @apply flex flex-wrap items-center justify-between gap-2; }
   .dash-heading > strong { @apply text-lg; }
   .dash-shift,.tool-button { @apply inline-flex items-center gap-2; }
-  .tool-button,.demo-tools select,.yard-info select,.dash-actions select,.segmented button { @apply min-h-11 rounded-md border border-[#35527f] bg-[#14233c] px-2.5 text-sm text-[#e0eaff]; }
-  .tool-button:hover:not(:disabled),.segmented button:hover { @apply bg-[#204172]; }
+  .tool-button,.dash-actions select { @apply min-h-11 rounded-md border border-[#35527f] bg-[#14233c] px-2.5 text-sm text-[#e0eaff]; }
+  .tool-button:hover:not(:disabled) { @apply bg-[#204172]; }
   .tool-button:disabled { @apply cursor-not-allowed border-line text-muted; }
   .dash-metrics { @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,116px),1fr))] gap-2; }
   .dash-metrics > div,.dash-chart { @apply min-w-0 rounded-lg border border-[#2a3c5d] bg-[#101c31] p-2.5 md:p-3; }
@@ -176,13 +176,6 @@
   .schedule > div { @apply grid grid-cols-[40px_1fr] items-center gap-2 text-sm text-muted; }
   .schedule > div > div { @apply rounded bg-[#162541] py-1; }
   .schedule i { @apply block h-3 rounded-sm bg-[#679fff]; }
-  .yard-body { @apply p-3 md:p-5; }
-  .demo-tools,.yard-info { @apply flex flex-wrap items-center gap-3 text-sm text-[#c2d4f3]; }
-  .demo-tools label,.yard-info label { @apply inline-flex flex-wrap items-center gap-2; }
-  .segmented { @apply inline-flex gap-1; }
-  .segmented button[aria-pressed=true] { @apply border-[#76abfb] bg-[#244c86] text-white; }
-  .yard-stage { @apply my-3 rounded-lg border border-[#283b5c]; background: radial-gradient(ellipse at center,#1c355d,transparent 68%),repeating-linear-gradient(0deg,transparent 0 23px,#1b2d49 24px),repeating-linear-gradient(90deg,#0c1628 0 23px,#1b2d49 24px); }
-  .yard-stage svg { @apply mx-auto block w-full max-w-[680px]; }
   .dashboard-compact { @apply pointer-events-none rounded-b-none shadow-[0_0_34px_#040812a0]; }
   .project-featured .dashboard-compact { @apply rounded-xl; }
   .dashboard-compact .dash-chrome { @apply px-2 py-2 text-xs; }
@@ -201,8 +194,6 @@
   .dashboard-compact .dash-chart { @apply p-2; }
   .dashboard-compact .dash-chart svg:not(.lucide) { @apply h-[68px]; }
   .project-featured .dashboard-compact .dash-chart svg:not(.lucide) { @apply lg:h-[128px]; }
-  .dashboard-compact .yard-stage { @apply m-0; }
-  .dashboard-compact .yard-body { @apply p-2; }
 }
 
 @media (max-width:767px) {

@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Boxes, Braces, CalendarDays, Code2, Database, Factory, GraduationCap, Layers3, Link2, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Braces, CalendarDays, Code2, Database, Factory, GraduationCap, Layers3, Link2, Mail, Menu, Phone, X } from 'lucide-react';
 import PlantArt from './PlantArt';
 import Dashboard from './Dashboards';
 import { activities, contact, experience, projects, skills } from './portfolio';
 
 const nav = [['Work','work'],['About','about'],['Experience','experience'],['Skills','skills']];
-const projectIcons = [Layers3, CalendarDays, Factory, Boxes];
+const projectIcons = [Layers3, CalendarDays, Factory];
 const projectUrl = (slug:string) => `/projects/${slug}`;
 
 function Header({home}: {home:boolean}) {
@@ -45,7 +45,7 @@ function Tags({items}: {items:string[]}) {
 function ProjectCard({index}: {index:number}) {
   const p=projects[index];
   const Icon=projectIcons[index];
-  return <motion.article whileHover={{y:-4}} className={`project-card ${index===0?'project-featured':''} project-${index}`}>
+  return <motion.article whileHover={{y:-4}} className={`project-card project-featured project-${index}`}>
     <div className="project-content">
       <div className="card-type"><span className="project-icon"><Icon size={18}/></span><span className="mono">{p.category}</span><span className="card-index mono">0{index+1}</span></div>
       <h3><a className="card-link" href={projectUrl(p.slug)}>{p.title}<ArrowUpRight size={22}/></a></h3>
@@ -106,7 +106,7 @@ function ProjectPage({index}: {index:number}) {
   const next=projects[(index+1)%projects.length];
   return <main id="main" className="frame detail">
     <a className="back-link" href="/#work"><ArrowLeft size={17}/> All projects</a>
-    <div className="detail-hero"><div className="eyebrow mono"><span>0{index+1} / 04</span><i/>{p.category}</div><h1>{p.title}</h1><p>{p.intro}</p><Tags items={p.stack}/></div>
+    <div className="detail-hero"><div className="eyebrow mono"><span>0{index+1} / 0{projects.length}</span><i/>{p.category}</div><h1>{p.title}</h1><p>{p.intro}</p><Tags items={p.stack}/></div>
     {p.metrics && <div className="detail-metrics">{p.metrics.map(([n,label])=><div key={label}><strong>{n}</strong><span>{label}</span></div>)}</div>}
     <section className="detail-demo" aria-labelledby="demo-title"><SectionTitle id="demo-title" index="01" label={p.system} title="Explore the interface." description="Interactive mockup with illustrative data. It is not connected to a live plant system."/><Dashboard index={index}/></section>
     <section className="detail-story" aria-labelledby="overview-title"><div className="eyebrow mono"><span>02</span><i/> CASE STUDY</div><h2 id="overview-title">Project overview.</h2><p>{p.overview}</p><div className="feature-grid">{p.features.map(([title,text],i)=><article className="info-card" key={title}><span className="eyebrow mono">0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div><h3 className="tech-heading">Tech stack</h3><Tags items={p.stack}/></section>

@@ -38,18 +38,6 @@ export const projects = [
       ['CSV exports and reporting', 'Automates log consolidation, CSV exports and operational reports, with a target of 75% less repetitive documentation.'],
     ],
   },
-  {
-    slug: 'plate-mill-yard', title: 'Plate Mill Yard Management', category: 'DIGITAL INVENTORY', system: 'SPATIAL INVENTORY',
-    intro: 'A digital inventory and material tracking tool with interactive 2D and 3D views of CD and DE bays.',
-    overview: 'This project translates the physical layout of a plate mill yard into a digital inventory. The spatial view connects material records with their locations in the CD and DE bays, so the inventory can be explored as a yard rather than as a spreadsheet alone.',
-    stack: ['Python', 'Flask', 'JavaScript', 'HTML/CSS'],
-    features: [
-      ['Digital inventory', 'Organizes plate inventory into a searchable material record structure.'],
-      ['CD and DE bays', 'Maps plate storage and stacking positions across CD and DE bays. The centralized workflow targeted 95% automation.'],
-      ['Material tracking', 'Tracks plate locations and movements, with targets of 85% tracking accuracy and 80% less manual coordination.'],
-      ['Interactive yard visualization', 'Offers both a plan view and an isometric view of the yard. The demo lets you filter by bay, rotate the 3D view and inspect example stacks.'],
-    ],
-  },
 ];
 
 export const experience = [
